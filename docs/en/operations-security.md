@@ -62,8 +62,8 @@ Detailed answers live in the [**full FAQ (26 questions)**](./faq.md). This secti
 
 Use [GitHub Issues](https://github.com/naka2027/polymarket-bot/issues) or [Telegram @polymarket_b](https://t.me/polymarket_b). Include the software version, operating system, current run mode, occurrence time, redacted logs, reproduction steps, and screenshots.
 
-Before submitting, remove or obscure private keys, seed phrases, Relayer API Keys and addresses, server and administrator passwords, device codes, cookies, and tokens.
+Before submitting, remove or obscure private keys, seed phrases, Relayer API Keys and addresses, server and administrator passwords, cookies, and tokens.
 
-## Activation and licensing
+## Trading fees and usage boundary
 
-For license scope, duration and relevant terms, see the [Software Licensing Terms & Disclaimer](./licensing.md). This repository does not publish the complete proprietary strategy source; see [`LICENSE`](../../LICENSE) for licensing and reserved rights.
+See [Trading Fee Information](./fees.md) for the current 0.6% fee and its boundary. This repository does not publish the complete proprietary strategy source; see [`LICENSE`](../../LICENSE) for copyright and repository-use boundaries.

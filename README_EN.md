@@ -19,8 +19,9 @@
 <p align="center">
   <a href="https://github.com/naka2027/polymarket-bot/releases/latest"><strong>Latest release</strong></a> ·
   <a href="./docs/en/quick-start.md"><strong>Quick start</strong></a> ·
+  <a href="./docs/en/strategies.md"><strong>Strategies</strong></a> ·
   <a href="./docs/en/faq.md"><strong>FAQ</strong></a> ·
-  <a href="https://t.me/polymarket_b"><strong>Activation &amp; licensing</strong></a> ·
+  <a href="./docs/en/fees.md"><strong>Trading fees</strong></a> ·
   <a href="./reports/REPORTS_EN.md"><strong>Research reports</strong></a>
 </p>
 
@@ -42,20 +43,13 @@
 | **Risk management** | Position controls, account limits, order validation, and runtime exception handling around each strategy. |
 | **Operations & monitoring** | Windows desktop and Linux/VPS cloud dashboards, status monitoring, logs, and fault recovery. |
 
-Polymarket and OKX have separate strategy and execution paths. See the [public system architecture](./docs/en/architecture.md) and [OKX strategy overview](./docs/en/okx-strategy.md).
+Polymarket and OKX have separate strategy and execution paths. Their public overviews are collected in the [Strategy Overview Center](./docs/en/strategies.md).
 
-## 💳 Software licensing & pricing
+## 💳 Trading fee
 
-**Device activation is required** to use the installed software. A 7-day trial license is available on request; paid licenses are time-limited. The CNY and USDT figures are separately listed prices, **not daily FX conversions**.
+A **0.6% trading fee** applies to the actual filled notional of Polymarket live orders submitted through the software. Orders with no fill do not incur this filled-order fee.
 
-| License | Duration | China (CNY) | International (USDT) |
-| --- | --- | ---: | ---: |
-| Trial | 7 days | Free | Free |
-| Monthly | 30 days | ¥899 | 129 USDT |
-| Quarterly | 90 days | ¥2,399 | 349 USDT |
-| Annual | 365 days | ¥7,999 | 1,199 USDT |
-
-Before purchasing or activating, please review the [Software Licensing Terms & Disclaimer](./docs/en/licensing.md).
+This fee excludes venue fees, on-chain costs, OKX trading costs, and third-party infrastructure. See [Trading Fee Information](./docs/en/fees.md) for the full boundary.
 
 ## 🧩 How it works
 
@@ -72,7 +66,7 @@ flowchart TD
     H --> I[Dashboard and logs]
 ```
 
-This diagram shows the general workflow. For the separate Polymarket and OKX execution paths, see [System Architecture](./docs/en/architecture.md).
+This diagram shows the general workflow. Public overviews for each market are collected in the [Strategy Overview Center](./docs/en/strategies.md).
 
 ## 🚀 Download & Deploy
 
@@ -81,14 +75,14 @@ This diagram shows the general workflow. For the separate Polymarket and OKX exe
 | **Windows 10/11 (64-bit)** | [Download the installer](https://github.com/naka2027/polymarket-bot/releases/latest), run it, and follow the prompts |
 | **Linux x86_64 / VPS** | [One-command cloud deployment](./docs/en/deployment.md) |
 
-After installation, follow [Quick Start & Activation](./docs/en/quick-start.md) for first-time setup. Paper-mode validation is recommended before live use. See [Installation & Deployment](./docs/en/deployment.md) for the steps.
+After installation, follow [Quick Start](./docs/en/quick-start.md) for first-time setup. Paper-mode validation is recommended before live use. See [Installation & Deployment](./docs/en/deployment.md) for the steps.
 
 ## ❓ Frequently Asked Questions
 
 | Common question | Short answer |
 | --- | --- |
-| [Can I use it without coding?](./docs/en/faq.md#q03) | Windows has an installer; Linux has command-based setup. Activation, configuration, and paper validation are still needed. |
-| [Is it open source or completely free?](./docs/en/faq.md#q05) | The proprietary strategy source is not published; license scope depends on the issued authorization. |
+| [Can I use it without coding?](./docs/en/faq.md#q03) | Windows has an installer; Linux has command-based setup. Configuration and paper validation are still needed. |
+| [Is it open source or completely free?](./docs/en/faq.md#q05) | The proprietary strategy source is not published; filled Polymarket live orders follow the current fee model. |
 | [Why isn't the running bot placing orders?](./docs/en/faq.md#q13) | It may deliberately skip a window, be unready, hit risk limits, or face an external fault. |
 | [Can OKX automation affect existing positions or orders?](./docs/en/faq.md#q15) | Check the instrument's positions and orders before enabling exclusive automated maintenance. |
 | [Do backtests or paper results prove live profitability?](./docs/en/faq.md#q18) | No; fills, fees, latency, and research assumptions may make live outcomes different. |
@@ -101,11 +95,29 @@ A compact overview of **historical replay results** for the independently develo
 
 ### Polymarket BTC 5m
 
+#### PairFlow latest strategy package
+
+PairFlow is an event-driven high-frequency strategy that manages inventory and risk through first entry, expansion, and switching in Polymarket BTC five-minute markets. It has a substantial capital requirement: **do not deploy it live with small capital; the recommended starting balance is at least 1,000 pUSD**. The public overview explains only the architecture and does not disclose thresholds, multipliers, or sizing formulas.
+
+| Replay metric | PairFlow |
+| --- | ---: |
+| Data range | 2026-09-12 to 2026-11-09 |
+| Formal comparable markets | 4,087 |
+| Net PnL | +39,674.46 pUSD |
+| All-in turnover | 206,800.78 pUSD |
+| Turnover efficiency | 19.18% |
+| Maximum drawdown | -143.69 pUSD |
+| Worst market | -98.20 pUSD |
+| Public overview | [PairFlow Strategy](./docs/en/pairflow-strategy.md) |
+| Full report | [PairFlow Formal Replay](./reports/BACKTEST_PAIRFLOW_EN.md) |
+
+The historical standardized replays for other strategy packages are listed below.
+
 Both strategies use the same **standardized `+4 / -5 / 0` scoring convention**, but their participation rates and historical intervals differ.
 
 | Replay metric | **V4 Final + L2 Opt** | **Stability Expansion** |
 | --- | ---: | ---: |
-| Positioning | **Standard · Recommended for live trading** | **Latest · Long-term live validation pending · Use with caution** |
+| Positioning | **Standard · Recommended for live trading** | **Long-term live validation pending · Use with caution** |
 | Historical period | 2021-07-24 to 2026-10-11 | 2021-09-10 to 2026-09-12 |
 | Executed selections | **15,361** | **146,846** |
 | Historical win rate | **67.31%** | **63.87%** |
@@ -141,20 +153,19 @@ V4 Final + L2 Opt is the current standard strategy recommended for live use. Sta
 | Topic | Document |
 | --- | --- |
 | Windows installation, Linux / BT Panel deployment, HTTPS proxying & updates | [Installation & Deployment](./docs/en/deployment.md) |
-| Post-install activation, configuration and reference live-settings screenshot | [Quick Start & Activation](./docs/en/quick-start.md) |
-| Licensing, pricing and disclaimer | [Licensing & Pricing](./docs/en/licensing.md) |
-| Public system design and runtime flow | [System Architecture](./docs/en/architecture.md) |
-| Questions about the product, setup, licensing, trading modes, and risk | [FAQ](./docs/en/faq.md) |
+| Post-install configuration and reference live-settings screenshot | [Quick Start](./docs/en/quick-start.md) |
+| Polymarket 0.6% trading fee and fee boundary | [Trading Fee Information](./docs/en/fees.md) |
+| Public strategy overview index for each market | [Strategy Overview Center](./docs/en/strategies.md) |
+| Questions about the product, setup, fees, trading modes, and risk | [FAQ](./docs/en/faq.md) |
 | Runtime monitoring, troubleshooting, and credentials | [Operations & Security](./docs/en/operations-security.md) |
-| Public OKX strategy design | [OKX Strategy Overview](./docs/en/okx-strategy.md) |
 | Historical strategy and futures research | [Report Center](./reports/REPORTS_EN.md) |
 
 [Documentation hub](./docs/en/README.md) · [Release history](https://github.com/naka2027/polymarket-bot/releases)
 
-## ⚠️ Risk, security & license
+## ⚠️ Risk, security & terms
 
 Automated trading and backtests do not guarantee returns. You may lose part or all of your funds. Check platform access rules, applicable law, trading costs, and credential security. This independent project is not affiliated with or endorsed by Polymarket or OKX and cannot be used to bypass geographic restrictions.
 
 This repository publishes documentation, installer/migration scripts, and official binary-release links, **not the full proprietary strategy source code**. See the root [`LICENSE`](./LICENSE) for reserved rights and permitted access, and read the [security guide](./docs/en/operations-security.md) before configuring credentials.
 
-Support: [GitHub Issues](https://github.com/naka2027/polymarket-bot/issues) · [Telegram @polymarket_b](https://t.me/polymarket_b) (activation and support). Never publish device codes, private keys, API keys, tokens, or unredacted logs.
+Support: [GitHub Issues](https://github.com/naka2027/polymarket-bot/issues) · [Telegram @polymarket_b](https://t.me/polymarket_b) (installation and technical support). Never publish private keys, API keys, tokens, passwords, or unredacted logs.

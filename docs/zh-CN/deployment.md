@@ -1,6 +1,6 @@
 # 安装、云端部署与更新
 
-[← 项目首页](../../README.md) · [English](../en/deployment.md) · [快速开始与激活授权](./quick-start.md) · [运行维护](./operations-security.md)
+[← 项目首页](../../README.md) · [English](../en/deployment.md) · [快速开始](./quick-start.md) · [运行维护](./operations-security.md)
 
 Windows 使用安装程序；Linux / VPS 可选择命令一键部署或宝塔面板部署。云端安装后，可通过宝塔或 Nginx 配置域名反向代理访问控制台。本页同时介绍安装目录、进程守护和软件更新。
 
@@ -10,7 +10,7 @@ Windows 使用安装程序；Linux / VPS 可选择命令一键部署或宝塔面
 
 1. 打开 [GitHub Releases](https://github.com/naka2027/polymarket-bot/releases/latest)，下载对应版本的 Windows `.exe` 安装包。
 2. 双击安装程序，按向导完成安装并打开软件。
-3. 参照 [快速开始与激活授权](./quick-start.md)，完成激活授权及首次配置。
+3. 参照 [快速开始](./quick-start.md) 完成首次配置，并先使用模拟盘验证。
 
 ### 更新版本
 
@@ -243,4 +243,4 @@ curl -fsSL https://raw.githubusercontent.com/naka2027/polymarket-bot/main/migrat
 
 ## 6. 安装后的下一步
 
-安装服务 → [配置反向代理](#4-域名与反向代理访问控制台) → [激活授权及首次配置](./quick-start.md) → [运行维护与常见问题](./operations-security.md)。
+安装服务 → [配置反向代理](#4-域名与反向代理访问控制台) → [首次配置与模拟验证](./quick-start.md) → [运行维护与常见问题](./operations-security.md)。

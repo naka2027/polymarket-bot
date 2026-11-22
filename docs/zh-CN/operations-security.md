@@ -62,8 +62,8 @@ Polymarket 实盘只需在控制台“配置项”页面填写：
 
 通过 [GitHub Issues](https://github.com/naka2027/polymarket-bot/issues) 或 [Telegram @polymarket_b](https://t.me/polymarket_b) 联系，并提供软件版本、系统版本、当前运行模式、问题时间、脱敏日志、复现步骤和截图。
 
-提交前必须删除或遮挡：私钥、助记词、Relayer API Key 及地址、服务器和管理员密码、机器码、Cookie 和 Token。
+提交前必须删除或遮挡：私钥、助记词、Relayer API Key 及地址、服务器和管理员密码、Cookie 和 Token。
 
-## 授权与许可
+## 手续费与使用边界
 
-授权范围、使用期限及相关规则见 [软件授权说明与免责声明](./licensing.md)。本仓库不公开完整专有策略源码；版权与许可边界详见 [`LICENSE`](../../LICENSE)。
+当前 0.6% 交易手续费及费用边界见 [交易手续费说明](./fees.md)。本仓库不公开完整专有策略源码；版权与仓库使用边界详见 [`LICENSE`](../../LICENSE)。

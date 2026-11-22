@@ -19,8 +19,9 @@
 <p align="center">
   <a href="https://github.com/naka2027/polymarket-bot/releases/latest"><strong>下载最新版本</strong></a> ·
   <a href="./docs/zh-CN/quick-start.md"><strong>快速开始</strong></a> ·
+  <a href="./docs/zh-CN/strategies.md"><strong>策略说明</strong></a> ·
   <a href="./docs/zh-CN/faq.md"><strong>常见问题 FAQ</strong></a> ·
-  <a href="https://t.me/polymarket_b"><strong>激活授权</strong></a> ·
+  <a href="./docs/zh-CN/fees.md"><strong>手续费说明</strong></a> ·
   <a href="./reports/REPORTS.md"><strong>研究报告</strong></a>
 </p>
 
@@ -42,20 +43,13 @@
 | **风险管理** | 围绕策略运行实施仓位控制、账户限制、订单校验与异常处理。 |
 | **运行与监控** | Windows 桌面端与 Linux / VPS 云端控制台，支持状态查看、日志记录和异常恢复。 |
 
-Polymarket 与 OKX 使用各自的信号策略和交易链路。公开的系统设计参见 [系统架构](./docs/zh-CN/architecture.md) 与 [OKX 策略说明](./docs/zh-CN/okx-strategy.md)。
+Polymarket 与 OKX 使用各自的信号策略和交易链路，公开说明统一参见 [策略说明中心](./docs/zh-CN/strategies.md)。
 
-## 💳 软件授权与价格
+## 💳 交易手续费
 
-软件安装后**必须完成设备激活授权**才能使用。可申请 7 天体验授权；正式授权按有效期计费。国内人民币与海外 USDT 为分别固定的挂牌价，并非实时汇率换算。
+通过软件提交并实际成交的 Polymarket 实盘订单，按实际成交金额收取 **0.6% 交易手续费**；未成交订单不产生该笔成交手续费。
 
-| 授权类型 | 有效期 | 国内价格 | 海外价格 |
-| --- | --- | ---: | ---: |
-| 体验授权 | 7 天 | 免费 | Free |
-| 月卡 | 30 天 | ¥899 | 129 USDT |
-| 季卡 | 90 天 | ¥2,399 | 349 USDT |
-| 年卡 | 365 天 | ¥7,999 | 1,199 USDT |
-
-购买或激活前，请阅读 [软件授权说明与免责声明](./docs/zh-CN/licensing.md)。
+该费用不包含交易平台自身费用、链上成本、OKX 交易费用或服务器等第三方费用。完整边界见 [交易手续费说明](./docs/zh-CN/fees.md)。
 
 ## 🧩 系统怎样工作
 
@@ -72,7 +66,7 @@ flowchart TD
     H --> I[控制台与运行日志]
 ```
 
-图示为系统总体流程。Polymarket 与 OKX 的具体运行方式参见 [系统架构](./docs/zh-CN/architecture.md)。
+图示为系统总体流程。各市场策略的公开说明统一参见 [策略说明中心](./docs/zh-CN/strategies.md)。
 
 ## 🚀 下载与部署
 
@@ -81,14 +75,14 @@ flowchart TD
 | **Windows 10/11（64 位）** | [下载安装程序](https://github.com/naka2027/polymarket-bot/releases/latest)，运行后按提示完成安装 |
 | **Linux x86_64 / VPS** | [查看一键部署命令](./docs/zh-CN/deployment.md)，自动完成云端安装 |
 
-安装完成后，阅读 [快速开始与激活授权](./docs/zh-CN/quick-start.md) 进行首次配置；建议先在模拟模式下验证。详细步骤以 [安装与部署](./docs/zh-CN/deployment.md) 为准。
+安装完成后，阅读 [快速开始](./docs/zh-CN/quick-start.md) 进行首次配置；建议先在模拟模式下验证。详细步骤以 [安装与部署](./docs/zh-CN/deployment.md) 为准。
 
 ## ❓ 先看常见问题
 
 | 你可能想问 | 快速回答 |
 | --- | --- |
-| [不会写代码也能使用吗？](./docs/zh-CN/faq.md#q03) | Windows 有安装包；Linux 提供命令部署，但仍需激活、配置与模拟验证。 |
-| [这是开源或完全免费的软件吗？](./docs/zh-CN/faq.md#q05) | 完整专有源码未公开；授权范围与期限以签发信息为准。 |
+| [不会写代码也能使用吗？](./docs/zh-CN/faq.md#q03) | Windows 有安装包；Linux 提供命令部署，但仍需配置与模拟验证。 |
+| [这是开源或完全免费的软件吗？](./docs/zh-CN/faq.md#q05) | 完整专有源码未公开；Polymarket 实盘成交按当前手续费规则收费。 |
 | [为什么机器人运行了却不下单？](./docs/zh-CN/faq.md#q13) | 可能是主动跳过、状态未就绪、风控阻止或外部异常。 |
 | [OKX 自动化会影响已有仓位或订单吗？](./docs/zh-CN/faq.md#q15) | 启用前必须检查该品种仓位和订单，系统会独占维护相关状态。 |
 | [回测与 Paper 结果能代表实盘盈利吗？](./docs/zh-CN/faq.md#q18) | 不能；成交、费用、延迟和研究假设都可能导致差异。 |
@@ -101,11 +95,29 @@ flowchart TD
 
 ### Polymarket BTC 5m
 
+#### PairFlow 最新策略包
+
+PairFlow 是事件驱动的高频策略，通过首笔、扩仓和换向维护 Polymarket BTC 5 分钟市场中的库存与风险。它对初始资金要求较高，**禁止小资金直接启动实盘，建议初始资金不少于 1,000 pUSD**。公开说明只介绍总体思路，不披露具体阈值、倍率或金额公式。
+
+| 回放指标 | PairFlow |
+| --- | ---: |
+| 数据范围 | 2026-09-12 ～ 2026-11-09 |
+| 正式可比市场 | 4,087 |
+| 净收益 | +39,674.46 pUSD |
+| 含费周转量 | 206,800.78 pUSD |
+| 周转效率 | 19.18% |
+| 最大回撤 | -143.69 pUSD |
+| 最差单局 | -98.20 pUSD |
+| 公开说明 | [PairFlow 策略思路](./docs/zh-CN/pairflow-strategy.md) |
+| 完整报告 | [PairFlow 正式回放](./reports/BACKTEST_PAIRFLOW.md) |
+
+以下为其他策略包的历史标准化回放说明。
+
 两套策略使用相同的 `+4 / -5 / 0` **标准化计分口径**，但历史参与频率和回放区间不同。
 
 | 回放指标 | **V4 Final + L2 Opt** | **Stability Expansion** |
 | --- | ---: | ---: |
-| 策略定位 | **标准策略 · 实盘建议** | **最新策略 · 未经长期实盘验证，谨慎使用** |
+| 策略定位 | **标准策略 · 实盘建议** | **未经长期实盘验证，谨慎使用** |
 | 历史区间 | 2021-07-24 ～ 2026-10-11 | 2021-09-10 ～ 2026-09-12 |
 | 实际参与订单 | **15,361 笔** | **146,846 笔** |
 | 历史胜率 | **67.31%** | **63.87%** |
@@ -141,20 +153,19 @@ V4 Final + L2 Opt 为当前实盘建议使用的标准策略。Stability Expansi
 | 想了解什么 | 对应文档 |
 | --- | --- |
 | Windows 安装、云端一键/宝塔部署、反向代理与更新 | [安装与部署](./docs/zh-CN/deployment.md) |
-| 安装后的激活、首次配置与实盘建议截图 | [快速开始与激活授权](./docs/zh-CN/quick-start.md) |
-| 软件授权、价格及免责声明 | [软件授权与价格](./docs/zh-CN/licensing.md) |
-| 公开技术框架、系统工作流程 | [系统架构](./docs/zh-CN/architecture.md) |
-| 用户常见问题：产品、安装、授权、运行、研究与风险 | [常见问题 FAQ](./docs/zh-CN/faq.md) |
+| 安装后的首次配置与实盘建议截图 | [快速开始](./docs/zh-CN/quick-start.md) |
+| Polymarket 0.6% 交易手续费及费用边界 | [交易手续费说明](./docs/zh-CN/fees.md) |
+| 各市场策略公开说明入口 | [策略说明中心](./docs/zh-CN/strategies.md) |
+| 用户常见问题：产品、安装、费用、运行、研究与风险 | [常见问题 FAQ](./docs/zh-CN/faq.md) |
 | 运行监控、故障处理和账户安全 | [运行维护与安全](./docs/zh-CN/operations-security.md) |
-| OKX 策略说明（公开版） | [OKX 策略公开说明](./docs/zh-CN/okx-strategy.md) |
 | 所有历史研究报告 | [报告中心](./reports/REPORTS.md) |
 
 完整索引：[文档中心](./docs/zh-CN/README.md) · [版本发布记录](https://github.com/naka2027/polymarket-bot/releases)
 
-## ⚠️ 风险、安全与许可
+## ⚠️ 风险、安全与使用条款
 
 自动交易和历史回放不保证收益，可能发生部分或全部资金损失。请自行确认平台服务地区、适用法律、交易费用与账户安全要求；本项目与 Polymarket、OKX 官方均无隶属或背书关系。软件不应用于绕过地域限制。
 
-本仓库主要提供公开文档、部署与迁移脚本及正式安装包下载入口，**不包含完整专有策略源码**。权利保留与授权条件见根目录 [`LICENSE`](./LICENSE)；运行中涉及私钥、API Key 和订单状态，请阅读 [安全说明](./docs/zh-CN/operations-security.md)。
+本仓库主要提供公开文档、部署与迁移脚本及正式安装包下载入口，**不包含完整专有策略源码**。权利保留与使用边界见根目录 [`LICENSE`](./LICENSE)；运行中涉及私钥、API Key 和订单状态，请阅读 [安全说明](./docs/zh-CN/operations-security.md)。
 
-问题反馈：[GitHub Issues](https://github.com/naka2027/polymarket-bot/issues) · [Telegram @polymarket_b](https://t.me/polymarket_b)（激活授权与支持）。请勿公开机器码、私钥、API Key、Token 或未脱敏日志。
+问题反馈：[GitHub Issues](https://github.com/naka2027/polymarket-bot/issues) · [Telegram @polymarket_b](https://t.me/polymarket_b)（安装与技术支持）。请勿公开私钥、API Key、Token、密码或未脱敏日志。

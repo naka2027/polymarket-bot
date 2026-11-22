@@ -1,4 +1,4 @@
-# Quick Start · Activation & Initial Setup
+# Quick Start · Initial Setup
 
 [← Overview](../../README_EN.md) · [Installation & Deployment](./deployment.md) · [Documentation](./README.md)
 
@@ -9,16 +9,16 @@ This guide starts **after the application has been installed and can launch**. I
 ## After installation
 
 1. Launch the Windows app or open the deployed Linux Web dashboard.
-2. Complete device activation and licensing. Cloud users should also initialize the administrator account as prompted.
+2. Cloud users should initialize the administrator account as prompted.
 3. Save the basic settings, select paper mode, and set appropriate risk limits.
 4. Wait for required strategy states to become ready; check market data, account, and position status.
 5. Observe signals, order handling, and logs in paper mode before deciding whether to trade live.
 
-### Activation and licensing
+### Understand the trading fee
 
-The first launch displays a device code. Send it to [Telegram @polymarket_b](https://t.me/polymarket_b) to request activation authorization. Authorization is associated with the current device; duration and scope follow the issued license. Never post a device code, wallet credential, or account information in GitHub Issues.
+A 0.6% trading fee applies to the actual filled notional of Polymarket live orders submitted through the software.
 
-For license duration, usage terms and related risks, see the [Software Licensing Terms & Disclaimer](./licensing.md).
+See [Trading Fee Information](./fees.md) for the fee boundary and risk notice. Never post wallet credentials, API keys, passwords, or account information in GitHub Issues.
 
 ### Complete the basic setup
 

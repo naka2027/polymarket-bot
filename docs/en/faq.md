@@ -24,7 +24,7 @@ Yes. The documented options are a **Windows 10/11 (64-bit) installer** and **Lin
 
 ### Q3. Can I use it without programming?
 
-Windows users can install the released package without compiling source code and then configure it through the application. Linux provides a command-based deployment path, but basic SSH and server administration skills remain useful. **Installed does not mean licensed, configured, or ready for live trading.** [Quick Start](./quick-start.md)
+Windows users can install the released package without compiling source code and then configure it through the application. Linux provides a command-based deployment path, but basic SSH and server administration skills remain useful. **Installed does not mean configured or ready for live trading.** [Quick Start](./quick-start.md)
 
 <a id="q04"></a>
 
@@ -40,23 +40,23 @@ No. The repository primarily provides public documentation, research reports, in
 
 <a id="q06"></a>
 
-### Q6. Is the application completely free? Can I trade as soon as I download it?
+### Q6. How is the software charged? Can I trade as soon as I download it?
 
-Device activation is required. A 7-day trial and time-limited paid licenses are available. For prices, terms and the disclaimer, see [Software Licensing](./licensing.md); for setup, see [Quick Start](./quick-start.md).
+A 0.6% trading fee applies to the actual filled notional of Polymarket live orders submitted through the software. See [Trading Fee Information](./fees.md) for the fee boundary. Configuration and paper-mode validation are still required; see [Quick Start](./quick-start.md).
 
-## 2. Download, activation, deployment, and updates
+## 2. Download, configuration, deployment, and updates
 
 <a id="q07"></a>
 
 ### Q7. Where do I download it, and what should I do after installation?
 
-Get an official release from [GitHub Releases](https://github.com/naka2027/polymarket-bot/releases/latest). After installation, obtain your device code, request activation through the official support channel, finish basic configuration, and use **Paper mode** to check data, signals, order state, and logs first. [Step-by-step setup](./quick-start.md)
+Get an official release from [GitHub Releases](https://github.com/naka2027/polymarket-bot/releases/latest). After installation, finish basic configuration and use **Paper mode** to check data, signals, order state, and logs first. [Step-by-step setup](./quick-start.md)
 
 <a id="q08"></a>
 
 ### Q8. Does one-command Linux deployment mean the bot is ready to trade?
 
-No. The installer handles retrieving, verifying, installing, and starting the software. You still need administrator setup where applicable, activation, configuration, required strategy-state preparation, and paper-mode checks. A healthy service is not proof that live trading is ready. [Cloud deployment](./deployment.md)
+No. The installer handles retrieving, verifying, installing, and starting the software. You still need administrator setup where applicable, configuration, required strategy-state preparation, and paper-mode checks. A healthy service is not proof that live trading is ready. [Cloud deployment](./deployment.md)
 
 <a id="q09"></a>
 
@@ -94,7 +94,7 @@ That is not necessarily a fault. A window may have no eligible trade, a strategy
 
 ### Q14. Does stopping automation, closing the app, or closing a browser cancel all orders and positions?
 
-No. Stopping the app or exiting on license expiry does not automatically cancel or close venue-side orders, positions or protective orders. Check their actual status directly at the trading venue. See [Operations](./operations-security.md) and [Licensing](./licensing.md).
+No. Stopping the app, exiting the process, or closing the browser does not automatically cancel or close venue-side orders, positions, or protective orders. Check their actual status directly at the trading venue. See [Operations](./operations-security.md).
 
 <a id="q15"></a>
 
@@ -166,13 +166,13 @@ No. It is not intended to bypass geographic/account restrictions, regulatory obl
 
 ### Q25. What should I include when reporting an issue?
 
-Include the **software version, operating system, mode, timestamp, reproduction steps, relevant status, redacted logs, and screenshots**. Remove private keys, seed phrases, API keys, tokens, passwords, device codes, and other sensitive data before sharing anything publicly.
+Include the **software version, operating system, mode, timestamp, reproduction steps, relevant status, redacted logs, and screenshots**. Remove private keys, seed phrases, API keys, tokens, passwords, and other sensitive data before sharing anything publicly.
 
 <a id="q26"></a>
 
-### Q26. Where can I get support or ask about activation?
+### Q26. Where can I get support or ask about fees?
 
-Use [GitHub Issues](https://github.com/naka2027/polymarket-bot/issues) for public technical issues. For device activation, licensing, or matters requiring private communication, contact [Telegram @polymarket_b](https://t.me/polymarket_b). Before filing, check this FAQ, [Installation](./deployment.md), [Quick Start](./quick-start.md), [Operations](./operations-security.md), and [Releases](https://github.com/naka2027/polymarket-bot/releases).
+Use [GitHub Issues](https://github.com/naka2027/polymarket-bot/issues) for public technical issues. For fee questions or matters requiring private communication, contact [Telegram @polymarket_b](https://t.me/polymarket_b). Before filing, check this FAQ, [Trading Fee Information](./fees.md), [Installation](./deployment.md), [Quick Start](./quick-start.md), [Operations](./operations-security.md), and [Releases](https://github.com/naka2027/polymarket-bot/releases).
 
 ---
 

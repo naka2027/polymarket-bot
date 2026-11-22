@@ -8,6 +8,16 @@ This directory preserves dated public research snapshots for Polymarket and OKX 
 
 ## Polymarket BTC 5-minute markets
 
+### PairFlow · Latest strategy package
+
+PairFlow is an event-driven high-frequency strategy. Its formal replay uses full order books, all-in turnover, and one ledger convention. The strategy has substantial capital requirements: do not deploy it live with small capital, and use at least 1,000 pUSD as the recommended starting balance.
+
+| Report | Purpose |
+| --- | --- |
+| [PairFlow · Formal replay (2026-11-22)](./BACKTEST_PAIRFLOW_EN.md) | Segment PnL, all-in turnover, efficiency, drawdown, per-market capital, and high-frequency-market risk |
+
+The existing descriptions and methodologies of the other strategy-package reports below are preserved.
+
 ### V4 Final + L2 Opt · Standard strategy (recommended for live trading)
 
 The recommended standard strategy for live trading. `V16` is an internal branch code, not the name of a separate strategy.
@@ -16,7 +26,7 @@ The recommended standard strategy for live trading. `V16` is an internal branch 
 | --- | --- |
 | [V4 Final + L2 Opt · Standardized replay (2026-10-11)](./BACKTEST_V16_EN.md) | Uniform `+4/-5` scoring, year-by-year stability, and historical drawdown |
 
-### Stability Expansion · Latest strategy
+### Stability Expansion
 
 Historical replays are available, but the strategy has not yet undergone long-term live validation. Use with caution.
 
@@ -35,6 +45,7 @@ Historical replays are available, but the strategy has not yet undergone long-te
 
 - The standardized replay gives every executed signal the same payoff, isolating signal quality from position size.
 - The capital replay lets position size change with capital and previously resolved state, illustrating amplification and drawdown under dynamic sizing.
+- The PairFlow report uses an all-in pUSD capital path and must not be compared directly with the `+4/-5` standardized scores used by other strategy packages.
 - The OKX report uses futures price paths and an isolated-margin compounding research model. It cannot be combined with Polymarket `+4/-5` scoring or pUSD capital curves.
 - The capital replay is an idealized model, not a live fill simulation. Its ending balance must not be interpreted as a return promise.
 

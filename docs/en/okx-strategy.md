@@ -10,7 +10,7 @@
 
 The current futures strategy targets the OKX `BTC-USDT-SWAP` perpetual contract. It uses confirmed, closed BTCUSDT five-minute market data to generate candidate signals. A separate OKX automation path then performs account checks, sizing, execution, protection, reconciliation, and recovery.
 
-Signal generation and order execution are separate stages. A detected market pattern creates only a candidate; it does not guarantee an order. Market regime, position, account, order, feed-health, and authorization checks must still pass.
+Signal generation and order execution are separate stages. A detected market pattern creates only a candidate; it does not guarantee an order. Market regime, position, account, order, and feed-health checks must still pass.
 
 ## 2. Not a single-indicator strategy
 
@@ -61,7 +61,7 @@ A candidate can become an order only after the execution path verifies condition
 - no unresolved regular or conditional orders remain;
 - target leverage and account mode have been confirmed;
 - the signal has not already been consumed;
-- live authorization and safety checks pass.
+- live-account and safety checks pass.
 
 Recoverable network or API problems may be retried within a bounded signal window. Once that window expires, the strategy does not chase the stale signal into later market conditions.
 

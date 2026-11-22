@@ -1,6 +1,6 @@
 # Installation, Cloud Deployment & Updates
 
-[← Project overview](../../README_EN.md) · [简体中文](../zh-CN/deployment.md) · [Quick Start & Activation](./quick-start.md) · [Operations](./operations-security.md)
+[← Project overview](../../README_EN.md) · [简体中文](../zh-CN/deployment.md) · [Quick Start](./quick-start.md) · [Operations](./operations-security.md)
 
 Install the Windows edition using its installer. On Linux / VPS, choose one-command deployment or BT Panel deployment. After installing the cloud edition, configure a domain reverse proxy through BT Panel or Nginx to access the dashboard. This guide also covers custom directories, process supervisors, and updates.
 
@@ -10,7 +10,7 @@ Install the Windows edition using its installer. On Linux / VPS, choose one-comm
 
 1. Open [GitHub Releases](https://github.com/naka2027/polymarket-bot/releases/latest) and download the Windows `.exe` installer for the relevant release.
 2. Run it and launch the application.
-3. Follow [Quick Start & Activation](./quick-start.md) to activate and configure the application.
+3. Follow [Quick Start](./quick-start.md) to configure the application and validate it in paper mode first.
 
 ### Update
 
@@ -243,4 +243,4 @@ If detection fails, consult the relevant release instructions and specify the ol
 
 ## 6. Next steps
 
-Install service → [Configure reverse proxy](#4-domain-and-reverse-proxy-access) → [Activate and configure](./quick-start.md) → [Operations & troubleshooting](./operations-security.md).
+Install service → [Configure reverse proxy](#4-domain-and-reverse-proxy-access) → [Configure and validate in paper mode](./quick-start.md) → [Operations & troubleshooting](./operations-security.md).

@@ -248,7 +248,7 @@ if [[ -n "$LEGACY_RUNTIME_UID" && "$LEGACY_RUNTIME_UID" != "0" ]]; then
   LEGACY_RUNTIME_HOME="$(getent passwd "$LEGACY_RUNTIME_UID" 2>/dev/null | cut -d: -f6 || true)"
   LEGACY_RUNTIME_HOME="${LEGACY_RUNTIME_HOME:-/root}"
   printf '%s\n' \
-    "Warning: the legacy runtime is owned by ${LEGACY_RUNTIME_USER:-UID $LEGACY_RUNTIME_UID}. The managed cloud runtime runs as root, so its user-scoped activation must be completed again after migration." \
+    "Warning: the legacy runtime is owned by ${LEGACY_RUNTIME_USER:-UID $LEGACY_RUNTIME_UID}. The managed cloud runtime runs as root; verify migrated configuration and file ownership before starting live automation." \
     >&2
 fi
 verify_secret_storage_continuity "$TARGET_DIR/config.toml" "$RUNNING_MASTER_KEY"
