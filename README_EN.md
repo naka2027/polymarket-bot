@@ -162,6 +162,22 @@ V4 Final + L2 Opt is the current standard strategy recommended for live use. Sta
 
 [Documentation hub](./docs/en/README.md) · [Release history](https://github.com/naka2027/polymarket-bot/releases)
 
+## 🤝 Sponsorship & Custom Strategy Development
+
+### Sponsor the project
+
+If this project has been helpful, you can support its continued development through an on-chain contribution.
+
+**EVM sponsorship address**
+
+`0x87ee75a85fa4266fd3dc83cbeda11588badbe892`
+
+### Custom strategy development
+
+Custom strategy development is available. Bring your idea, and I'll help turn it into a working solution.
+
+Contact: [Telegram @polymarket_b](https://t.me/polymarket_b)
+
 ## ⚠️ Risk, security & terms
 
 Automated trading and backtests do not guarantee returns. You may lose part or all of your funds. Check platform access rules, applicable law, trading costs, and credential security. This independent project is not affiliated with or endorsed by Polymarket or OKX and cannot be used to bypass geographic restrictions.

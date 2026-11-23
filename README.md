@@ -162,6 +162,22 @@ V4 Final + L2 Opt 为当前实盘建议使用的标准策略。Stability Expansi
 
 完整索引：[文档中心](./docs/zh-CN/README.md) · [版本发布记录](https://github.com/naka2027/polymarket-bot/releases)
 
+## 🤝 赞助与策略定制开发
+
+### 赞助项目
+
+如果本项目对你有所帮助，可以通过链上赞助支持项目持续维护。
+
+**EVM 赞助地址**
+
+`0x87ee75a85fa4266fd3dc83cbeda11588badbe892`
+
+### 策略定制开发
+
+支持策略定制开发。你提供想法，我来帮你落地！
+
+联系：[Telegram @polymarket_b](https://t.me/polymarket_b)
+
 ## ⚠️ 风险、安全与使用条款
 
 自动交易和历史回放不保证收益，可能发生部分或全部资金损失。请自行确认平台服务地区、适用法律、交易费用与账户安全要求；本项目与 Polymarket、OKX 官方均无隶属或背书关系。软件不应用于绕过地域限制。
